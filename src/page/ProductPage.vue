@@ -14,14 +14,14 @@
             Каталог
           </router-link>
         </li>
-        <li class="breadcrumbs__item">
-          <router-link class="breadcrumbs__link" href="#" :to="{ name:'main'}">
-            {{category.title}}
+        <li v-if="category" class="breadcrumbs__item">
+          <router-link class="breadcrumbs__link" :to="{ name:'main'}">
+            {{ category.title }}
           </router-link>
         </li>
         <li class="breadcrumbs__item">
           <a class="breadcrumbs__link">
-            {{product.title}}
+            {{ product.title }}
           </a>
         </li>
       </ul>
@@ -72,7 +72,7 @@
             </fieldset>
 
             <fieldset class="form__block">
-              <legend class="form__legend">Объемб в ГБ:</legend>
+              <legend class="form__legend">Объём в ГБ:</legend>
 
               <ul class="sizes sizes--primery">
                 <li class="sizes__item">
@@ -182,7 +182,6 @@
 <script>
 import products from '@/data/products';
 import categories from '@/data/categories';
-import gotoPage from '@/helpers/gotoPage';
 import numberFormat from '@/helpers/numberFormat';
 
 export default {
@@ -200,18 +199,26 @@ export default {
       return products.find((product) => product.id === +this.$route.params.id);
     },
     category() {
+      if (!this.product) return null;
       return categories.find((category) => category.id === this.product.categoryid);
     },
   },
+  // проверяем существование товара до создания компонента,
+  // иначе шаблон отрендерится с product === undefined
+  beforeRouteEnter(to, from, next) {
+    const exists = products.some((product) => product.id === +to.params.id);
+    next(exists ? undefined : { name: 'notFound' });
+  },
   methods: {
-    gotoPage,
     increment() {
       // eslint-disable-next-line no-plusplus
       this.productAmount++;
     },
     decrement() {
-      // eslint-disable-next-line no-plusplus
-      this.productAmount--;
+      if (this.productAmount > 1) {
+        // eslint-disable-next-line no-plusplus
+        this.productAmount--;
+      }
     },
     addToCart() {
       this.$store.commit(

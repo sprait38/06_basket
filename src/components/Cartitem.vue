@@ -23,13 +23,13 @@
       Артикул: {{ item.product.id }}
     </span>
     <div class="product__counter form__counter">
-      <button type="button" aria-label="Убрать один товар">
+      <button type="button" aria-label="Убрать один товар" @click="decrement">
         <svg width="10" height="10" fill="currentColor">
           <use xlink:href="#icon-minus"></use>
         </svg>
       </button>
       <input type="text" v-model.number="amount" name="count">
-      <button type="button" aria-label="Добавить один товар">
+      <button type="button" aria-label="Добавить один товар" @click="increment">
         <svg width="10" height="10" fill="currentColor">
           <use xlink:href="#icon-plus"></use>
         </svg>
@@ -47,7 +47,6 @@
 </template>
 <script>
 import numberFormat from '@/helpers/numberFormat';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { mapMutations } from 'vuex';
 
 export default {
@@ -65,6 +64,14 @@ export default {
   },
   methods: {
     ...mapMutations({ deleteProduct: 'deleteCartProduct' }),
+    increment() {
+      this.amount = Number(this.amount) + 1;
+    },
+    decrement() {
+      if (Number(this.amount) > 1) {
+        this.amount = Number(this.amount) - 1;
+      }
+    },
   },
 };
 </script>

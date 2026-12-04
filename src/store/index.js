@@ -42,10 +42,13 @@ export default new Vuex.Store({
   },
   getters: {
     cartDetailProducts(state) {
-      return state.cartProducts.map((item) => ({
-        ...item,
-        product: products.find((p) => p.id === item.productId),
-      }));
+      return state.cartProducts
+        .map((item) => ({
+          ...item,
+          product: products.find((p) => p.id === item.productId),
+        }))
+        // позиция с несуществующим товаром не должна ломать рендер и подсчёт
+        .filter((item) => item.product);
     },
     cartTotalPrice(state, getters) {
       return getters.cartDetailProducts.reduce((acc, item) => (item.product.price * item.amount) + acc, 0);

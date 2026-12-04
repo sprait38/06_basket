@@ -40,7 +40,7 @@
         </ul>
       </fieldset>
       <fieldset class="form__block">
-        <legend class="form__legend">Объемб в ГБ</legend>
+        <legend class="form__legend">Объём в ГБ</legend>
         <ul class="check-list">
           <li class="check-list__item">
             <label class="check-list__label">
@@ -152,6 +152,10 @@ export default {
       this.$emit('update:color', this.currentColor);
     },
     reset() {
+      this.currentPriceFrom = 0;
+      this.currentPriceTo = 0;
+      this.currentCategoryId = 0;
+      this.currentColor = 0;
       this.$emit('update:priceFrom', 0);
       this.$emit('update:priceTo', 0);
       this.$emit('update:categoryId', 0);

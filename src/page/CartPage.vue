@@ -38,7 +38,7 @@
             Мы&nbsp;посчитаем стоимость доставки на&nbsp;следующем этапе
           </p>
           <p class="cart__price">
-            Итого: <span>{{totalPrace | numberFormat}} ₽</span>
+            Итого: <span>{{ totalPrice | numberFormat }} ₽</span>
           </p>
 
           <button class="cart__button button button--primery" type="submit">
@@ -52,14 +52,13 @@
 <script>
 import numberFormat from '@/helpers/numberFormat';
 import CartitemVue from '@/components/Cartitem.vue';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { mapGetters } from 'vuex';
 
 export default {
   filters: { numberFormat },
   components: { CartitemVue },
   computed: {
-    ...mapGetters({ products: 'cartDetailProducts', totalPrace: 'cartTotalPrice' }),
+    ...mapGetters({ products: 'cartDetailProducts', totalPrice: 'cartTotalPrice' }),
   },
 };
 </script>

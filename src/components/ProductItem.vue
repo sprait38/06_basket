@@ -38,7 +38,6 @@
   </li>
 </template>
 <script>
-import gotoPage from '@/helpers/gotoPage';
 import numberFormat from '@/helpers/numberFormat';
 
 export default {
@@ -49,9 +48,6 @@ export default {
   },
   filters: {
     numberFormat,
-  },
-  methods: {
-    gotoPage,
   },
   props: ['product'],
 };

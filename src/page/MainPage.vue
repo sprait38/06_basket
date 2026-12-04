@@ -69,5 +69,14 @@ export default {
       return this.filteredProducts.length;
     },
   },
+  watch: {
+    // при фильтрации страница не должна выходить за пределы списка
+    countProducts(value) {
+      const maxPage = Math.max(1, Math.ceil(value / this.productsPerPage));
+      if (this.page > maxPage) {
+        this.page = maxPage;
+      }
+    },
+  },
 };
 </script>
